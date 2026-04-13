@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Management System</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f2f2f2;
+      text-align: center;
+    }
+    input {
+      padding: 10px;
+      margin: 5px;
+    }
+    button {
+      padding: 10px;
+      background: green;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    table {
+      margin: auto;
+      margin-top: 20px;
+      width: 60%;
+      background: white;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>Student Management System</h2>
+
+<input type="text" id="name" placeholder="Student Name">
+<input type="text" id="roll" placeholder="Roll Number">
+<button onclick="addStudent()">Add Student</button>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Roll No</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody id="studentList"></tbody>
+</table>
+
+<script>
+function addStudent() {
+  let name = document.getElementById("name").value;
+  let roll = document.getElementById("roll").value;
+
+  if(name === "" || roll === "") {
+    alert("Please enter all details");
+    return;
+  }
+
+  let table = document.getElementById("studentList");
+
+  let row = table.insertRow();
+
+  row.innerHTML = `
+    <td>${name}</td>
+    <td>${roll}</td>
+    <td><button onclick="deleteRow(this)">Delete</button></td>
+  `;
+
+  document.getElementById("name").value = "";
+  document.getElementById("roll").value = "";
+}
+
+function deleteRow(btn) {
+  let row = btn.parentNode.parentNode;
+  row.remove();
+}
+</script>
+
+</body>
+</html>
